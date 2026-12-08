@@ -2,117 +2,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160f19">
-  <meta name="description" content="Rashmitha Pendyala — Product Analyst, Business Analyst, Data Analyst and Business Intelligence Engineer.">
-  <title>Rashmitha Pendyala | Analytics Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#100c13;--plum:#a96a9d;--plum2:#d2a2c9;--text:#faf6fa;--muted:#c9bdca;--line:rgba(255,255,255,.13);--sans:"DM Sans",sans-serif;--display:"Manrope",sans-serif}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:82px}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,calc(100% - 42px));margin:auto}
-    .progress{position:fixed;z-index:999;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,#a96a9d,#e5c5df)}
-    header{position:fixed;z-index:100;top:0;left:0;right:0;background:rgba(16,12,19,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.25s}
-    header.scrolled{border-color:var(--line)}
-    nav{height:68px;display:flex;align-items:center;justify-content:space-between}
-    .logo{font:800 1.1rem var(--display)}
-    .logo span{color:var(--plum2)}
-    .navlinks{display:flex;gap:25px;color:#d8cdda;font-size:.82rem}
-    .navlinks a:hover{color:#e5bfe0}
-    .menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:5px}
-    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:95px 0 48px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#39263b 0%,#241729 42%,#100c13 80%)}
-    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(210,162,201,.09);border-radius:50%;pointer-events:none}
-    .hero:before{width:520px;height:520px;top:-390px;left:-270px}
-    .hero:after{width:600px;height:600px;right:-400px;bottom:-450px}
-    .hero-inner{position:relative;z-index:1;max-width:940px}
-    .portrait-ring{width:190px;height:190px;margin:0 auto 26px;padding:5px;border-radius:50%;background:linear-gradient(140deg,#e5c5df,#a96a9d,#d9b2d2);box-shadow:0 0 0 8px rgba(210,162,201,.08),0 18px 55px rgba(0,0,0,.3);animation:portraitIn .8s both}
-    .portrait-ring img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 32%;border-radius:50%;border:4px solid #241729}
-    h1{font:800 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);letter-spacing:-.075em;margin:0;color:#fbf7fb}
-    h1 span{color:#c58fba}
-    .roles{font-size:clamp(.95rem,2vw,1.3rem);font-weight:600;color:#e5dce6;margin:19px 0 14px}
-    .roles b{color:#c58fba;padding:0 7px;font-weight:500}
-    .hero-desc{max-width:790px;margin:0 auto;color:#c9bdca;font-size:.98rem;line-height:1.9}
-    .hero-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:32px 0 0}
-    .hero-buttons a{min-width:132px;padding:13px 22px;border-radius:9px;background:linear-gradient(135deg,#ad6ca0,#784875);border:1px solid rgba(255,255,255,.08);box-shadow:0 9px 24px rgba(0,0,0,.2);font-weight:700;font-size:.88rem;transition:transform .25s,box-shadow .25s,filter .25s}
-    .hero-buttons a:hover{transform:translateY(-4px);box-shadow:0 15px 32px rgba(0,0,0,.32);filter:brightness(1.12)}
-    .socials{display:flex;justify-content:center;gap:24px;margin-top:25px;color:#bfb1c1;font-size:.77rem}
-    .socials a:hover{color:#f0d5eb}
-    .scroll-hint{margin-top:35px;color:#948596;font-size:.6rem;letter-spacing:.17em}
-    .section{padding:94px 0}
-    .section.alt{background:#19131d}
-    .eyebrow{font-size:.67rem;letter-spacing:.18em;color:#d1a0c7;font-weight:700;margin:0 0 14px}
-    h2{font:750 clamp(2rem,4vw,3.2rem)/1.12 var(--display);letter-spacing:-.06em;margin:0 0 18px}
-    h2 em{font-style:normal;color:#c58fba}
-    .about-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:55px;align-items:center}
-    .lead{font-size:1.08rem;color:#e7dfe8;max-width:750px}
-    .muted{color:var(--muted)}
-    .impact{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:25px;border-radius:12px}
-    .impact small{color:#d1a0c7;letter-spacing:.14em;font-weight:700}
-    .impact div{padding:13px 0;border-bottom:1px solid var(--line)}
-    .impact div:last-child{border:0}
-    .impact strong{display:block;font:800 1.8rem var(--display);color:#e2b9dc}
-    .impact span{font-size:.77rem;color:#c6b9c8}
-    .experience{border-left:2px solid #98618e;padding:4px 0 4px 27px;max-width:900px}
-    .experience h3{margin:0;font:700 1.3rem var(--display)}
-    .meta{color:#c99ac0;font-size:.69rem;letter-spacing:.1em;margin:7px 0 15px}
-    .experience li{color:#cfc4d1;margin:9px 0}
-    .project-feature{background:linear-gradient(135deg,#35223a,#281b30);border:1px solid rgba(207,164,202,.22);border-radius:17px;padding:clamp(24px,4vw,43px);box-shadow:0 22px 60px rgba(0,0,0,.2);margin:28px 0}
-    .feature-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d9b8d5;font-size:.66rem;letter-spacing:.14em;font-weight:700}
-    .project-feature h3{font:800 clamp(2rem,4vw,3.2rem)/1.1 var(--display);letter-spacing:-.06em;margin:17px 0 10px}
-    .summary{color:#d2c5d4;max-width:900px}
-    .tags{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-    .tags span{padding:6px 10px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:5px;color:#e5d9e7;font-size:.68rem}
-    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:28px 0;background:var(--line);border:1px solid var(--line)}
-    .metrics div{background:#2b1d31;padding:17px}
-    .metrics strong{display:block;color:#e2b9dc;font:800 1.75rem var(--display)}
-    .metrics span{color:#c9bdca;font-size:.7rem}
-    .insight{border-left:3px solid #c18ab6;background:rgba(255,255,255,.045);padding:17px 19px;color:#e0d2e2;margin:23px 0}
-    .insight strong{color:#f0d0ea}
-    .project-link{display:inline-flex;margin:7px 10px 0 0;padding:11px 16px;border-radius:7px;background:#a05d94;color:white;font-weight:700;font-size:.8rem}
-    .project-link:hover{background:#bd7caf}
-    .other-project{border:1px solid var(--line);padding:25px;border-radius:11px;margin-top:16px;background:rgba(255,255,255,.025);transition:.25s}
-    .other-project:hover{transform:translateY(-4px);border-color:rgba(193,138,182,.5)}
-    .other-project h3{font:700 1.25rem var(--display);margin:0 0 8px}
-    .other-project p{color:#c7bcc9;margin:0 0 12px}
-    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
-    .skill{border:1px solid var(--line);padding:16px;border-radius:8px;color:#ded3e0;background:rgba(255,255,255,.025);font-size:.83rem}
-    .contact{text-align:center;background:radial-gradient(ellipse at 50% 100%,#3a2440,#1b1420 65%)}
-    .contact p{color:#cfc2d1}
-    footer{padding:20px 0;border-top:1px solid var(--line);color:#a99aaa;font-size:.7rem}
-    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-    .reveal.visible{opacity:1;transform:none}
-    @keyframes portraitIn{from{opacity:0;transform:translateY(15px) scale(.94)}to{opacity:1;transform:none}}
-    @media(max-width:760px){
-      .wrap{width:min(100% - 34px,600px)}
-      .menu{display:block}
-      .navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px;background:#1c1421;flex-direction:column;gap:15px}
-      .navlinks.open{display:flex}
-      .portrait-ring{width:160px;height:160px}
-      .hero{padding-top:100px}
-      .hero-desc{font-size:.9rem}
-      .hero-buttons{gap:9px}
-      .hero-buttons a{min-width:calc(50% - 8px)}
-      .section{padding:72px 0}
-      .about-grid{grid-template-columns:1fr;gap:25px}
-      .metrics{grid-template-columns:1fr 1fr}
-      .skills{grid-template-columns:1fr 1fr}
-    }
-    @media(prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160f19">
+<meta name="description" content="Rashmitha Pendyala — Business Analyst, Data Analyst and Business Intelligence Engineer.">
+<title>Rashmitha Pendyala | Analytics Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #100c13;
+  --plum: #a96a9d;
+  --plum2: #d2a2c9;
+  --text: #faf6fa;
+  --muted: #c9bdca;
+  --line: rgba(255,255,255,.13);
+  --sans: "DM Sans", sans-serif;
+  --display: "Manrope", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.wrap {
+  width: min(1120px, calc(100% - 42px));
+  margin: auto;
+}
+
+.progress {
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg,#a96a9d,#e5c5df);
+}
+
+header {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(16,12,19,.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: .25s;
+}
+
+header.scrolled { border-color: var(--line); }
+
+nav {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font: 800 1.1rem var(--display);
+}
+
+.logo span { color: var(--plum2); }
+
+.navlinks {
+  display: flex;
+  gap: 25px;
+  color: #d8cdda;
+  font-size: .82rem;
+}
+
+.navlinks a:hover { color: #e5bfe0; }
+
+.menu {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 95px 0 48px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 36%,#39263b 0%,#241729 42%,#100c13 80%);
+}
+
+.hero:before, .hero:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(210,162,201,.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero:before {
+  width: 520px;
+  height: 520px;
+  top: -390px;
+  left: -270px;
+}
+
+.hero:after {
+  width: 600px;
+  height: 600px;
+  right: -400px;
+  bottom: -450px;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 940px;
+}
+
+.portrait-ring {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 26px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#e5c5df,#a96a9d,#d9b2d2);
+  box-shadow: 0 0 0 8px rgba(210,162,201,.08),0 18px 55px rgba(0,0,0,.3);
+  animation: portraitIn .8s both;
+}
+
+.portrait-ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  border-radius: 50%;
+  border: 4px solid #241729;
+}
+
+h1 {
+  font: 800 clamp(2.8rem,7vw,5.5rem)/1.05 var(--display);
+  letter-spacing: -.075em;
+  margin: 0;
+  color: #fbf7fb;
+}
+
+h1 span { color: #c58fba; }
+
+.roles {
+  font-size: clamp(.95rem,2vw,1.3rem);
+  font-weight: 600;
+  color: #e5dce6;
+  margin: 19px 0 14px;
+}
+
+.roles b {
+  color: #c58fba;
+  padding: 0 7px;
+  font-weight: 500;
+}
+
+.hero-desc {
+  max-width: 790px;
+  margin: 0 auto;
+  color: #c9bdca;
+  font-size: .98rem;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 32px 0 0;
+}
+
+.hero-buttons a {
+  min-width: 132px;
+  padding: 13px 22px;
+  border-radius: 9px;
+  background: linear-gradient(135deg,#ad6ca0,#784875);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 9px 24px rgba(0,0,0,.2);
+  font-weight: 700;
+  font-size: .88rem;
+  transition: .25s;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 32px rgba(0,0,0,.32);
+  filter: brightness(1.12);
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 25px;
+  color: #bfb1c1;
+  font-size: .77rem;
+}
+
+.socials a:hover { color: #f0d5eb; }
+
+.scroll-hint {
+  margin-top: 35px;
+  color: #948596;
+  font-size: .6rem;
+  letter-spacing: .17em;
+}
+
+.section { padding: 94px 0; }
+
+.section.alt { background: #19131d; }
+
+.eyebrow {
+  font-size: .67rem;
+  letter-spacing: .18em;
+  color: #d1a0c7;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+h2 {
+  font: 750 clamp(2rem,4vw,3.2rem)/1.12 var(--display);
+  letter-spacing: -.06em;
+  margin: 0 0 18px;
+}
+
+h2 em {
+  font-style: normal;
+  color: #c58fba;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: #e7dfe8;
+  max-width: 750px;
+}
+
+.muted { color: var(--muted); }
+
+.impact {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.035);
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.impact small {
+  color: #d1a0c7;
+  letter-spacing: .14em;
+  font-weight: 700;
+}
+
+.impact div {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.impact div:last-child { border: 0; }
+
+.impact strong {
+  display: block;
+  font: 800 1.8rem var(--display);
+  color: #e2b9dc;
+}
+
+.impact span {
+  font-size: .77rem;
+  color: #c6b9c8;
+}
+
+.experience {
+  border-left: 2px solid #98618e;
+  padding: 4px 0 4px 27px;
+  max-width: 900px;
+}
+
+.experience h3 {
+  margin: 0;
+  font: 700 1.3rem var(--display);
+}
+
+.meta {
+  color: #c99ac0;
+  font-size: .69rem;
+  letter-spacing: .1em;
+  margin: 7px 0 15px;
+}
+
+.experience li {
+  color: #cfc4d1;
+  margin: 9px 0;
+}
+
+.project-feature {
+  background: linear-gradient(135deg,#35223a,#281b30);
+  border: 1px solid rgba(207,164,202,.22);
+  border-radius: 17px;
+  padding: clamp(24px,4vw,43px);
+  box-shadow: 0 22px 60px rgba(0,0,0,.2);
+  margin: 28px 0;
+}
+
+.feature-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #d9b8d5;
+  font-size: .66rem;
+  letter-spacing: .14em;
+  font-weight: 700;
+}
+
+.project-feature h3 {
+  font: 800 clamp(2rem,4vw,3.2rem)/1.1 var(--display);
+  letter-spacing: -.06em;
+  margin: 17px 0 10px;
+}
+
+.summary {
+  color: #d2c5d4;
+  max-width: 900px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.tags span {
+  padding: 6px 10px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: #e5d9e7;
+  font-size: .68rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  margin: 28px 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.metrics div {
+  background: #2b1d31;
+  padding: 17px;
+}
+
+.metrics strong {
+  display: block;
+  color: #e2b9dc;
+  font: 800 1.75rem var(--display);
+}
+
+.metrics span {
+  color: #c9bdca;
+  font-size: .7rem;
+}
+
+.insight {
+  border-left: 3px solid #c18ab6;
+  background: rgba(255,255,255,.045);
+  padding: 17px 19px;
+  color: #e0d2e2;
+  margin: 23px 0;
+}
+
+.insight strong { color: #f0d0ea; }
+
+.project-link {
+  display: inline-flex;
+  margin: 7px 10px 0 0;
+  padding: 11px 16px;
+  border-radius: 7px;
+  background: #a05d94;
+  color: white;
+  font-weight: 700;
+  font-size: .8rem;
+}
+
+.project-link:hover { background: #bd7caf; }
+
+.other-project {
+  border: 1px solid var(--line);
+  padding: 25px;
+  border-radius: 11px;
+  margin-top: 16px;
+  background: rgba(255,255,255,.025);
+  transition: .25s;
+}
+
+.other-project:hover {
+  transform: translateY(-4px);
+  border-color: rgba(193,138,182,.5);
+}
+
+.other-project h3 {
+  font: 700 1.25rem var(--display);
+  margin: 0 0 8px;
+}
+
+.other-project p {
+  color: #c7bcc9;
+  margin: 0 0 12px;
+}
+
+.dashboard-gallery {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid rgba(210,162,201,.22);
+  border-radius: 13px;
+  background: rgba(12,8,15,.28);
+}
+
+.dashboard-gallery h4 {
+  margin: 0 0 5px;
+  color: #e2b9dc;
+  font: 700 .78rem var(--display);
+  letter-spacing: .15em;
+}
+
+.dashboard-gallery > p {
+  margin: 0 0 18px;
+  color: #c9bdca;
+  font-size: .83rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.dashboard-shot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+  background: #211526;
+  transition: transform .25s ease,border-color .25s ease;
+}
+
+.dashboard-shot:hover {
+  transform: translateY(-4px);
+  border-color: #d2a2c9;
+}
+
+.dashboard-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  background: #160f19;
+}
+
+.dashboard-shot span {
+  display: block;
+  padding: 10px 12px;
+  color: #ead8e8;
+  font-size: .76rem;
+  font-weight: 600;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.skill {
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+  color: #ded3e0;
+  background: rgba(255,255,255,.025);
+  font-size: .83rem;
+}
+
+.contact {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 100%,#3a2440,#1b1420 65%);
+}
+
+.contact p { color: #cfc2d1; }
+
+footer {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: #a99aaa;
+  font-size: .7rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes portraitIn {
+  from { opacity: 0; transform: translateY(15px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media(max-width:760px) {
+  .wrap { width: min(100% - 34px,600px); }
+  .menu { display: block; }
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #1c1421;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .navlinks.open { display: flex; }
+  .portrait-ring { width: 160px; height: 160px; }
+  .hero { padding-top: 100px; }
+  .hero-desc { font-size: .9rem; }
+  .hero-buttons { gap: 9px; }
+  .hero-buttons a { min-width: calc(50% - 8px); }
+  .section { padding: 72px 0; }
+  .about-grid { grid-template-columns: 1fr; gap: 25px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:650px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-gallery { padding: 15px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
 </head>
+
 <body>
 <div class="progress" aria-hidden="true"></div>
+
 <header id="header">
   <nav class="wrap">
     <a class="logo" href="#home">RP<span>.</span></a>
@@ -126,124 +615,385 @@
     </div>
   </nav>
 </header>
+
 <main>
+
+<!-- HOMEPAGE -->
 <section class="hero" id="home">
   <div class="hero-inner wrap">
     <div class="portrait-ring">
       <img src="./assets/rashmitha-profile.webp" alt="Rashmitha Pendyala portrait">
     </div>
+
     <h1>Rashmitha <span>Pendyala</span></h1>
-    <p class="roles">Business Analyst <b>•</b> Data Analyst <b>•</b> Business Intelligence Engineer</p>
-    <p class="hero-desc">Product and Data Analytics professional with experience in business performance, customer funnel analytics, revenue optimisation and go-to-market strategy. Skilled in SQL, Python, Power BI, BigQuery and statistical analysis — turning complex data into actionable business insights.</p>
+
+    <p class="roles">
+      Business Analyst <b>•</b>
+      Data Analyst <b>•</b>
+      Business Intelligence Engineer
+    </p>
+
+    <p class="hero-desc">
+      Product and Data Analytics professional with experience in business
+      performance, customer funnel analytics, revenue optimisation and
+      go-to-market strategy. Skilled in SQL, Python, Power BI, BigQuery
+      and statistical analysis — turning complex data into actionable
+      business insights.
+    </p>
+
     <div class="hero-buttons">
       <a href="./assets/Rashmitha_Pendyala_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </div>
+
     <div class="socials">
       <a href="https://www.linkedin.com/in/rashmitha-p-41b959425" target="_blank" rel="noreferrer">LinkedIn ↗</a>
       <a href="https://github.com/Rashmithabot" target="_blank" rel="noreferrer">GitHub ↗</a>
       <a href="mailto:prashmitha755@gmail.com">Email ↗</a>
     </div>
+
     <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
   </div>
 </section>
 
+<!-- ABOUT -->
 <section class="section" id="about">
   <div class="wrap about-grid reveal">
     <div>
       <p class="eyebrow">ABOUT ME</p>
       <h2>Business context.<br><em>Data-led thinking.</em></h2>
-      <p class="lead">I connect business questions with data — analysing performance, understanding customer funnels and translating findings into practical decisions.</p>
-      <p class="muted">My experience spans product and business performance, growth operations, revenue planning, customer segmentation and go-to-market analytics. My portfolio projects explore mobile game behaviour, healthcare operations, investment portfolio performance and marketing campaign effectiveness.</p>
-      <p class="muted">BA Economics, Political Science & Public Administration · St. Francis College for Women, Hyderabad</p>
+
+      <p class="lead">
+        I connect business questions with data — analysing performance,
+        understanding customer funnels and translating findings into
+        practical decisions.
+      </p>
+
+      <p class="muted">
+        My experience spans product and business performance, growth
+        operations, revenue planning, customer segmentation and go-to-market
+        analytics. My portfolio projects explore mobile game behaviour,
+        healthcare operations, investment portfolio performance and
+        marketing campaign effectiveness.
+      </p>
+
+      <p class="muted">
+        BA Economics, Political Science & Public Administration ·
+        St. Francis College for Women, Hyderabad
+      </p>
     </div>
+
     <aside class="impact">
       <small>BUSINESS IMPACT SNAPSHOT</small>
-      <div><strong>₹10–15L</strong><span>Monthly business revenue supported</span></div>
-      <div><strong>27% → 45%</strong><span>Demo-to-enrolment conversion improvement</span></div>
-      <div><strong>~₹3L</strong><span>Revenue recovery contribution</span></div>
+      <div>
+        <strong>₹10–15L</strong>
+        <span>Monthly business revenue supported</span>
+      </div>
+      <div>
+        <strong>27% → 45%</strong>
+        <span>Demo-to-enrolment conversion improvement</span>
+      </div>
+      <div>
+        <strong>~₹3L</strong>
+        <span>Revenue recovery contribution</span>
+      </div>
     </aside>
   </div>
 </section>
 
-<section class="section" id="experience" style="background:#19131d">
+<!-- EXPERIENCE -->
+<section class="section alt" id="experience">
   <div class="wrap reveal">
     <p class="eyebrow">EXPERIENCE</p>
     <h2>Professional <em>experience.</em></h2>
+
     <article class="experience">
       <h3>Shikara Academy, EdTech Startup · Product Analyst & Growth Lead</h3>
       <p class="meta">JAN 2025 — MAY 2026 · HYDERABAD, INDIA</p>
+
       <ul>
-        <li>Managed business performance, revenue planning and optimisation for a ₹10–15L/month business, analysing lead volumes, conversion rates, average order value and pipeline performance.</li>
-        <li>Led post-launch GTM analytics across product launches, tracking lead acquisition, CTA effectiveness, funnel progression and campaign performance to identify optimisation opportunities.</li>
-        <li>Developed Power BI and Advanced Excel dashboards to monitor business KPIs, analyse conversion drop-offs and improve demo-to-enrolment conversion from 27% to 45%.</li>
-        <li>Conducted SQL-based funnel analysis and customer segmentation to identify attrition patterns, conversion leakage and re-engagement opportunities, contributing to approximately ₹3L in revenue recovery.</li>
-        <li>Established performance KPIs, led a three-member team and supported hiring and retention initiatives; promoted and recognised as Best Employee of the Year within seven months.</li>
+        <li>
+          Managed business performance, revenue planning and optimisation
+          for a ₹10–15L/month business, analysing lead volumes, conversion
+          rates, average order value and pipeline performance.
+        </li>
+        <li>
+          Led post-launch GTM analytics across product launches, tracking
+          lead acquisition, CTA effectiveness, funnel progression and
+          campaign performance to identify optimisation opportunities.
+        </li>
+        <li>
+          Developed Power BI and Advanced Excel dashboards to monitor
+          business KPIs, analyse conversion drop-offs and improve
+          demo-to-enrolment conversion from 27% to 45%.
+        </li>
+        <li>
+          Conducted SQL-based funnel analysis and customer segmentation
+          to identify attrition patterns, conversion leakage and
+          re-engagement opportunities, contributing to approximately
+          ₹3L in revenue recovery.
+        </li>
+        <li>
+          Established performance KPIs, led a three-member team and
+          supported hiring and retention initiatives; promoted and
+          recognised as Best Employee of the Year within seven months.
+        </li>
       </ul>
     </article>
   </div>
 </section>
 
+<!-- PROJECTS -->
 <section class="section" id="projects">
-  <div class="wrap">
-    <p class="eyebrow">SELECTED PROJECTS</p>
-    <h2>Analytics in <em>action.</em></h2>
+<div class="wrap">
 
-    <article class="project-feature reveal">
-      <div class="feature-top">
-        <span>FEATURED PROJECT · 01</span>
-        <span>PRODUCT ANALYTICS / GAMING</span>
-      </div>
-      <h3>Mobile Game Product Analytics</h3>
-      <p class="summary">Player Behaviour, Retention & Experimentation. An end-to-end product analytics case study using Firebase gameplay telemetry and an established A/B experiment dataset. Analysed player lifecycle, engagement, retention cohorts, progression patterns, churn signals and progression-gate outcomes.</p>
-      <div class="tags">
-        <span>Google BigQuery</span><span>SQL</span><span>Power BI</span><span>DAX</span>
-        <span>Firebase Telemetry</span><span>Cohort Analysis</span><span>A/B Testing</span><span>Statistical Testing</span>
-      </div>
-      <div class="metrics">
-        <div><strong>5.7M+</strong><span>Gameplay events</span></div>
-        <div><strong>15K+</strong><span>Unique players</span></div>
-        <div><strong>90,189</strong><span>Experiment participants</span></div>
-        <div><strong>0.82 pp</strong><span>D7 retention difference</span></div>
-      </div>
-      <div class="insight">
-        <strong>Experiment finding:</strong> Re-analysis of the 90,189-player Cookie Cats dataset identified a 0.82 percentage-point D7 retention decline associated with the level-40 versus level-30 progression gate (p = 0.0016). This project analyses an existing experiment dataset; it does not claim to have independently run the experiment.
-      </div>
-      <p class="summary">The work includes BigQuery SQL with nested event parameters, event sequencing, sessionisation and player-level aggregation; a daily gameplay funnel view; engagement and retention analysis; virtual-economy event exploration; and Power BI reporting across Executive Overview, Gameplay & Engagement, Monetisation & Economy, and A/B Experiment Analysis.</p>
-      <a class="project-link" href="https://github.com/Rashmithabot/mobile-game-product-analytics" target="_blank" rel="noreferrer">View GitHub project ↗</a>
-      <a class="project-link" href="https://drive.google.com/file/d/116fe3KzwqJFd7-g05wTVD__QUVGG4fLG/view?usp=sharing" target="_blank" rel="noreferrer">View Power BI report ↗</a>
-    </article>
+  <p class="eyebrow">SELECTED PROJECTS</p>
+  <h2>Analytics in <em>action.</em></h2>
 
-    <article class="other-project reveal">
-      <p class="meta">02 / HEALTHCARE ANALYTICS · POWER BI</p>
-      <h3>US Healthcare Industry Analytics</h3>
-      <p>Built a four-page interactive dashboard to examine financial and operational performance across hospital, patient and provider views, using 83,999 records.</p>
-      <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data Modelling</span></div>
-      <a class="project-link" href="https://github.com/Rashmithabot/US-Healthcare-Analytics" target="_blank" rel="noreferrer">View GitHub project ↗</a>
-    </article>
+  <!-- PROJECT 1: GAMING ANALYTICS -->
+  <article class="project-feature reveal">
 
-    <article class="other-project reveal">
-      <p class="meta">03 / FINANCIAL ANALYTICS · SQL & POWER BI</p>
-      <h3>Apex Capital — Investment Portfolio Analytics</h3>
-      <p>Portfolio analysis covering trade data validation, dimensional modelling, trading activity, portfolio returns, P&amp;L, exposure, volatility and strategy performance.</p>
-      <div class="tags"><span>SQL</span><span>Power BI</span><span>DAX</span><span>Star Schema</span></div>
-    </article>
+    <div class="feature-top">
+      <span>FEATURED PROJECT · 01</span>
+      <span>PRODUCT ANALYTICS / GAMING</span>
+    </div>
 
-    <article class="other-project reveal">
-      <p class="meta">04 / MARKETING ANALYTICS</p>
-      <h3>Hillstrom Marketing Campaign Analytics</h3>
-      <p>Evaluating customer response and campaign effectiveness through Python ETL, MySQL modelling, statistical testing and predictive/uplift modelling.</p>
-      <div class="tags"><span>Python</span><span>MySQL</span><span>SciPy</span><span>Scikit-learn</span><span>Power BI</span></div>
-    </article>
-  </div>
+    <h3>Mobile Game Product Analytics</h3>
+
+    <p class="summary">
+      Player Behaviour, Retention & Experimentation. An end-to-end
+      product analytics case study using Firebase gameplay telemetry
+      and an established A/B experiment dataset. Analysed player
+      lifecycle, engagement, retention cohorts, progression patterns,
+      churn signals and progression-gate outcomes.
+    </p>
+
+    <div class="tags">
+      <span>Google BigQuery</span>
+      <span>SQL</span>
+      <span>Power BI</span>
+      <span>DAX</span>
+      <span>Firebase Telemetry</span>
+      <span>Cohort Analysis</span>
+      <span>A/B Testing</span>
+      <span>Statistical Testing</span>
+    </div>
+
+    <div class="metrics">
+      <div><strong>5.7M+</strong><span>Gameplay events</span></div>
+      <div><strong>15K+</strong><span>Unique players</span></div>
+      <div><strong>90,189</strong><span>Experiment participants</span></div>
+      <div><strong>0.82 pp</strong><span>D7 retention difference</span></div>
+    </div>
+
+    <div class="insight">
+      <strong>Experiment finding:</strong>
+      Re-analysis of the 90,189-player Cookie Cats dataset identified
+      a 0.82 percentage-point D7 retention decline associated with
+      the level-40 versus level-30 progression gate (p = 0.0016).
+      This project analyses an existing experiment dataset; it does
+      not claim to have independently run the experiment.
+    </div>
+
+    <p class="summary">
+      The work includes BigQuery SQL with nested event parameters,
+      event sequencing, sessionisation and player-level aggregation;
+      a daily gameplay funnel view; engagement and retention analysis;
+      virtual-economy event exploration; and Power BI reporting across
+      Executive Overview, Gameplay & Engagement, Monetisation & Economy,
+      and A/B Experiment Analysis.
+    </p>
+
+    <a class="project-link"
+       href="https://github.com/Rashmithabot/mobile-game-product-analytics"
+       target="_blank" rel="noreferrer">
+       View GitHub project ↗
+    </a>
+
+    <a class="project-link"
+       href="https://drive.google.com/file/d/116fe3KzwqJFd7-g05wTVD__QUVGG4fLG/view?usp=sharing"
+       target="_blank" rel="noreferrer">
+       View Power BI report ↗
+    </a>
+
+    <div class="dashboard-gallery">
+      <h4>POWER BI DASHBOARD · FOUR ANALYTICAL VIEWS</h4>
+      <p>Dashboard screenshots · Select any image to view it at full size.</p>
+
+      <div class="dashboard-grid">
+
+        <a class="dashboard-shot" href="./assets/gaming-executive-overview.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/gaming-executive-overview.webp" alt="Gaming Executive Overview" loading="lazy">
+          <span>01 · Executive Overview</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/gaming-gameplay-engagement.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/gaming-gameplay-engagement.webp" alt="Gaming Gameplay and Engagement" loading="lazy">
+          <span>02 · Gameplay & Engagement</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/gaming-virtual-economy.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/gaming-virtual-economy.webp" alt="Gaming Monetisation and Virtual Economy" loading="lazy">
+          <span>03 · Monetisation & Virtual Economy</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/gaming-ab-experiment.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/gaming-ab-experiment.webp" alt="Gaming A/B Experiment Analysis" loading="lazy">
+          <span>04 · A/B Experiment Analysis</span>
+        </a>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 2: HEALTHCARE -->
+  <article class="other-project reveal">
+
+    <p class="meta">02 / HEALTHCARE ANALYTICS · POWER BI</p>
+    <h3>US Healthcare Industry Analytics</h3>
+
+    <p>
+      Built a four-page interactive dashboard to examine financial
+      and operational performance across hospital, patient and
+      provider views, using 83,999 records.
+    </p>
+
+    <div class="tags">
+      <span>Power BI</span>
+      <span>DAX</span>
+      <span>Power Query</span>
+      <span>Data Modelling</span>
+    </div>
+
+    <a class="project-link"
+       href="https://github.com/Rashmithabot/US-Healthcare-Analytics"
+       target="_blank" rel="noreferrer">
+       View GitHub project ↗
+    </a>
+
+    <div class="dashboard-gallery">
+      <h4>POWER BI DASHBOARD · HEALTHCARE ANALYSIS</h4>
+      <p>Dashboard screenshots · Select any image to view it at full size.</p>
+
+      <div class="dashboard-grid">
+
+        <a class="dashboard-shot" href="./assets/healthcare-executive-summary.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/healthcare-executive-summary.webp" alt="Healthcare Executive Summary" loading="lazy">
+          <span>01 · Executive Summary</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/healthcare-hospital-analysis.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/healthcare-hospital-analysis.webp" alt="Healthcare Hospital Analysis" loading="lazy">
+          <span>02 · Hospital Analysis</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/healthcare-patient-analysis.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/healthcare-patient-analysis.webp" alt="Healthcare Patient Analysis" loading="lazy">
+          <span>03 · Patient Analysis</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/healthcare-provider-analysis.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/healthcare-provider-analysis.webp" alt="Healthcare Provider Analysis" loading="lazy">
+          <span>04 · Provider Analysis</span>
+        </a>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 3: APEX CAPITAL -->
+  <article class="other-project reveal">
+
+    <p class="meta">03 / FINANCIAL ANALYTICS · SQL & POWER BI</p>
+    <h3>Apex Capital — Investment Portfolio Analytics</h3>
+
+    <p>
+      Portfolio analysis covering trade data validation, dimensional
+      modelling, trading activity, portfolio returns, P&amp;L,
+      exposure, volatility and strategy performance.
+    </p>
+
+    <div class="tags">
+      <span>SQL</span>
+      <span>Power BI</span>
+      <span>DAX</span>
+      <span>Star Schema</span>
+    </div>
+
+    <div class="dashboard-gallery">
+      <h4>POWER BI DASHBOARD · INVESTMENT ANALYTICS</h4>
+      <p>Dashboard screenshots · Select any image to view it at full size.</p>
+
+      <div class="dashboard-grid">
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-01.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-01.webp" alt="Apex Capital Dashboard 1" loading="lazy">
+          <span>01 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-02.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-02.webp" alt="Apex Capital Dashboard 2" loading="lazy">
+          <span>02 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-03.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-03.webp" alt="Apex Capital Dashboard 3" loading="lazy">
+          <span>03 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-04.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-04.webp" alt="Apex Capital Dashboard 4" loading="lazy">
+          <span>04 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-05.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-05.webp" alt="Apex Capital Dashboard 5" loading="lazy">
+          <span>05 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-06.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-06.webp" alt="Apex Capital Dashboard 6" loading="lazy">
+          <span>06 · Apex Capital Dashboard View</span>
+        </a>
+
+        <a class="dashboard-shot" href="./assets/apex-dashboard-07.webp" target="_blank" rel="noreferrer">
+          <img src="./assets/apex-dashboard-07.webp" alt="Apex Capital Dashboard 7" loading="lazy">
+          <span>07 · Apex Capital Dashboard View</span>
+        </a>
+
+      </div>
+    </div>
+  </article>
+
+  <!-- PROJECT 4: HILLSTROM -->
+  <article class="other-project reveal">
+    <p class="meta">04 / MARKETING ANALYTICS</p>
+    <h3>Hillstrom Marketing Campaign Analytics</h3>
+    <p>
+      Evaluating customer response and campaign effectiveness through
+      Python ETL, MySQL modelling, statistical testing and
+      predictive/uplift modelling.
+    </p>
+    <div class="tags">
+      <span>Python</span>
+      <span>MySQL</span>
+      <span>SciPy</span>
+      <span>Scikit-learn</span>
+      <span>Power BI</span>
+    </div>
+  </article>
+
+</div>
 </section>
 
-<section class="section" id="skills" style="background:#19131d">
+<!-- SKILLS -->
+<section class="section alt" id="skills">
   <div class="wrap reveal">
     <p class="eyebrow">SKILLS</p>
     <h2>Analytical <em>toolkit.</em></h2>
+
     <div class="skills">
       <div class="skill">Product & Business Analytics</div>
       <div class="skill">SQL · MySQL · BigQuery</div>
@@ -258,11 +1008,17 @@
   </div>
 </section>
 
+<!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="wrap reveal">
     <p class="eyebrow">CONTACT</p>
     <h2>Let's connect.</h2>
-    <p>Open to Product Analyst, Business Analyst, Data Analyst and Business Intelligence opportunities.</p>
+
+    <p>
+      Open to Product Analyst, Business Analyst, Data Analyst and
+      Business Intelligence opportunities.
+    </p>
+
     <div class="hero-buttons">
       <a href="mailto:prashmitha755@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/rashmitha-p-41b959425" target="_blank" rel="noreferrer">LinkedIn</a>
@@ -270,6 +1026,7 @@
     </div>
   </div>
 </section>
+
 </main>
 
 <footer>
@@ -281,41 +1038,49 @@
 </footer>
 
 <script>
-const header=document.getElementById('header');
-const progress=document.querySelector('.progress');
-const menu=document.querySelector('.menu');
-const links=document.querySelector('.navlinks');
+const header = document.getElementById('header');
+const progress = document.querySelector('.progress');
+const menu = document.querySelector('.menu');
+const links = document.querySelector('.navlinks');
 
-window.addEventListener('scroll',()=>{
-  header.classList.toggle('scrolled',scrollY>20);
-  const max=document.documentElement.scrollHeight-innerHeight;
-  progress.style.width=(max>0?scrollY/max*100:0)+'%';
-},{passive:true});
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', scrollY > 20);
 
-document.getElementById('year').textContent=new Date().getFullYear();
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+}, { passive: true });
 
-menu.addEventListener('click',()=>{
-  const open=links.classList.toggle('open');
-  menu.setAttribute('aria-expanded',String(open));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+menu.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
 });
 
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  links.classList.remove('open');
-  menu.setAttribute('aria-expanded','false');
-}));
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  });
+});
 
-const reveal=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver((entries,obs)=>entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('visible');
-      obs.unobserve(e.target);
-    }
-  }),{threshold:.12});
-  reveal.forEach(el=>io.observe(el));
-}else{
-  reveal.forEach(el=>el.classList.add('visible'));
+const reveal = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+
+  reveal.forEach(el => io.observe(el));
+} else {
+  reveal.forEach(el => el.classList.add('visible'));
 }
 </script>
+
 </body>
 </html>
